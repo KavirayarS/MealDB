@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MealDB - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>MealDB App</h1>
+        <p>Explore a wide range of foods and recipes</p>
+        
+        <input type="text" id="searchInput" placeholder="Search by food name..." size="40">
+        <br><br>
+        
+        <p>On a limited budget? <a href="{{ url_for('less_ingredient') }}">Click here</a> to find a meal with the fewest ingredients!</p>
+
+        <div id="mealGrid" class="grid-container">
+            </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='index.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAllMeals(); 
+            
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value;
+                searchMeals(query);
+            });
+        });
+    </script>
+</body>
+</html>

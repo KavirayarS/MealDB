@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <button onclick="history.back()" class="back-btn">← Back to Search</button>
+        
+        <div id="recipeContent">
+            <p>Loading recipe...</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='index.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const mealId = params.get('id');
+            if(mealId) { loadRecipeDetails(mealId); }
+        });
+
+        async function loadRecipeDetails(id) {
+            try {
+                const res = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`);
+                const data = await res.json();
+                const meal = data.meals[0];
+                const container = document.getElementById('recipeContent');
+
+                let ingredientsHtml = `<ol>`;
+                for(let i=1; i<=20; i++) {
+                    const ing = meal[`strIngredient${i}`];
+                    const measure = meal[`strMeasure${i}`];
+                    if(ing && ing.trim()) {
+                        ingredientsHtml += `<li><strong>${ing}</strong>: ${measure}</li>`;
+                    }
+                }
+                ingredientsHtml += `</ol>`;
+
+                container.innerHTML = `
+                    <div class="recipe-split">
+                        <div class="recipe-left">
+                            <img src="${meal.strMealThumb}" alt="${meal.strMeal}" class="recipe-img">
+                            <br>
+                            <center><a href="${meal.strYoutube}" target="_blank" class="video-link">Watch Video Tutorial</a></center>
+                        </div>
+
+                        <div class="recipe-right">
+                            <h1>${meal.strMeal}</h1>
+                            
+                            <div class="section">
+                                <h3>Ingredients</h3>
+                                ${ingredientsHtml}
+                            </div>
+
+                            <hr>
+
+                            <div class="section">
+                                <h3>Instructions</h3>
+                                <p class="instructions-text">${meal.strInstructions.replace(/\n/g, '<br>')}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                container.innerHTML = "<p>Error loading recipe. Please try again.</p>";
+            }
+        }
+    </script>
+</body>
+</html>

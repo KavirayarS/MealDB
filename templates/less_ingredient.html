@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Least Ingredients Meal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Meal that requires the least ingredients</h2>
+        <p><a href="{{ url_for('home') }}">Back to Home</a></p>
+        <p>Select a category below to find the simplest recipe:</p>
+
+        <div id="winnerDisplay" class="winner-section" style="display:none;">
+            <h3>Recipe with Fewest Ingredients:</h3>
+            <div id="winnerCard" class="meal-card"></div>
+        </div>
+
+        <div id="loading" style="display:none;">Calculating ingredients... please wait...</div>
+
+        <div id="categoryGrid" class="grid-container">
+            </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='index.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCategories();
+        });
+    </script>
+</body>
+</html>
